@@ -1,0 +1,26 @@
+{
+ "log10_selectivity": [
+  "Density (g/cm\u00b3)",
+  "Surface area (m\u00b2/g)",
+  "Node: Zn4O",
+  "Atom fraction F",
+  "Pore limiting diameter (\u00c5)",
+  "Void fraction",
+  "Surface area (m\u00b2/cm\u00b3)",
+  "Largest cavity diameter (\u00c5)",
+  "Atom fraction H",
+  "Atom fraction N"
+ ],
+ "working_capacity": [
+  "Density (g/cm\u00b3)",
+  "Void fraction",
+  "Surface area (m\u00b2/g)",
+  "Atom fraction H",
+  "Largest cavity diameter (\u00c5)",
+  "Pore limiting diameter (\u00c5)",
+  "Atom fraction Br",
+  "Node: Zn4O",
+  "Linker aromatic rings",
+  "Atom fraction O"
+ ]
+}

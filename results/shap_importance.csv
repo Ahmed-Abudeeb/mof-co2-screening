@@ -1,0 +1,66 @@
+column,log10_selectivity,working_capacity,feature
+density_gcm3,0.18523523,0.27152658,Density (g/cm³)
+sa_m2g,0.087242596,0.0798699,Surface area (m²/g)
+node_Zn4O,0.08689045,0.0435389,Node: Zn4O
+frac_F,0.041930594,0.030637078,Atom fraction F
+pld_A,0.030792793,0.053926185,Pore limiting diameter (Å)
+void_fraction,0.027704662,0.18182291,Void fraction
+sa_m2cm3,0.024381476,0.024927638,Surface area (m²/cm³)
+lcd_A,0.019791823,0.062955916,Largest cavity diameter (Å)
+frac_H,0.019049056,0.074276604,Atom fraction H
+frac_N,0.018472333,0.015043425,Atom fraction N
+frac_Br,0.014486982,0.046244685,Atom fraction Br
+frac_O,0.014160712,0.030945577,Atom fraction O
+fg_F,0.012803645,0.025008949,–F groups
+cell_volume_A3,0.012544068,0.017276773,Cell volume (Å³)
+frac_Cl,0.010219996,0.005895007,Atom fraction Cl
+linker_mw_mean,0.010049522,0.007437577,Linker MW (mean)
+linker_aromatic_rings,0.009268076,0.042448,Linker aromatic rings
+linker_mw_max,0.0075464477,0.012109587,Linker MW (max)
+linker_length_bonds,0.0065880585,0.007491333,Linker length (bonds)
+linker_rotatable_bonds,0.0063198116,0.012030755,Linker rotatable bonds
+linker_heteroatom_frac,0.0062279236,0.028495982,Linker heteroatom fraction
+node_Cu2_paddlewheel,0.005149059,0.0041947234,Node: Cu2_paddlewheel
+topo_rna,0.0048652343,0.0096854465,Topology: rna
+fg_CN,0.004777363,0.0030540167,–C≡N (graft or pillar end)
+fg_Br,0.0046554757,0.015637333,–Br groups
+frac_C,0.004387795,0.011478447,Atom fraction C
+fg_polar,0.0037924831,0.0041395207,# polar functional groups
+topo_pcu,0.0035984514,0.0041973004,Topology: pcu
+linker_heavy_atoms_max,0.003465434,0.0039435816,Linker heavy atoms (max)
+catenation,0.0034169247,0.010451351,Catenation (interpenetration)
+lcd_pld_ratio,0.0033519387,0.0050419224,LCD / PLD
+node_Zr6,0.0028890658,0.0014523081,Node: Zr6
+fg_CH3,0.002766066,0.011921291,–CH3 groups
+n_linkers,0.0025201926,0.0043439297,# distinct linkers
+fg_total,0.002216963,0.0032328994,# functional groups
+fg_Cl,0.0017968073,0.0017449489,–Cl groups
+fg_OCH3,0.0016662054,0.003116222,–OCH3 groups
+node_Zn2_paddlewheel,0.0016101958,0.001955035,Node: Zn2_paddlewheel
+fg_pyridinic_N,0.0014084843,0.0018585859,Pyridine-type N (mostly pillars)
+topo_ERROR,0.0010925591,0.00246104,Topology: ERROR
+node_V1,0.0009979339,0.0029123493,Node: V1
+topo_dia,0.00095669593,0.00038954068,Topology: dia
+topo_tbo,0.00091049407,0.00078281,Topology: tbo
+fg_OH,0.00087950745,0.0030315546,–OH groups
+fg_NH2,0.00075666513,0.0021093758,–NH2 groups
+topo_other,0.00020475565,0.0009158187,Topology: other
+topo_sql,0.00018357637,0.00016799734,Topology: sql
+topo_UNKNOWN,0.0001678072,0.00039884564,Topology: UNKNOWN
+node_V2,0.000113550435,6.612326e-05,Node: V2
+fg_COOH,8.1291626e-05,0.00010886478,–COOH groups
+topo_hex,6.4214044e-05,6.978858e-05,Topology: hex
+node_V4,2.120965e-06,1.2148685e-07,Node: V4
+fg_NO2,0.0,0.0,–NO2 groups
+fg_CHO,0.0,0.0,–CHO groups
+fg_SO3H,0.0,0.0,–SO3H groups
+fg_I,0.0,0.0,–I groups
+frac_I,0.0,0.0,Atom fraction I
+node_V8,0.0,0.0,Node: V8
+node_V6,0.0,0.0,Node: V6
+frac_S,0.0,0.0,Atom fraction S
+node_Cu4,0.0,0.0,Node: Cu4
+node_Zn5,0.0,0.0,Node: Zn5
+node_Zn8,0.0,4.2516052e-07,Node: Zn8
+node_Zn12,0.0,0.0,Node: Zn12
+node_Zn1,0.0,0.0,Node: Zn1

@@ -1,0 +1,11 @@
+model,target,R2,MAE,Spearman
+XGBoost · geometry only,log10_selectivity,0.798,0.123,0.905
+XGBoost · geometry only,working_capacity,0.742,0.165,0.867
+XGBoost · chemistry only,log10_selectivity,0.807,0.116,0.909
+XGBoost · chemistry only,working_capacity,0.638,0.19,0.849
+XGBoost · geometry + chemistry,log10_selectivity,0.908,0.076,0.961
+XGBoost · geometry + chemistry,working_capacity,0.893,0.1,0.953
+MLP · geometry + chemistry,log10_selectivity,0.904,0.077,0.961
+MLP · geometry + chemistry,working_capacity,0.902,0.096,0.954
+GNN · building-block graph + geometry,log10_selectivity,0.904,0.078,0.962
+GNN · building-block graph + geometry,working_capacity,0.899,0.097,0.953
