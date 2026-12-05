@@ -1,0 +1,15 @@
+group,target,n_held_out,r2_unseen_group,mae_unseen_group,bias_unseen_group,r2_random_split,mae_random_split
+F,log10_selectivity,13866,0.7858,0.1527,-0.0344,0.8676,0.104
+F,working_capacity,13866,0.6091,0.2585,-0.1793,0.847,0.1594
+Cl,log10_selectivity,12787,0.8775,0.0978,-0.019,0.8911,0.0817
+Cl,working_capacity,12787,0.8536,0.141,0.017,0.8967,0.1153
+Br,log10_selectivity,12658,0.6585,0.1876,0.1232,0.8923,0.0771
+Br,working_capacity,12658,-0.786,0.388,0.3523,0.9087,0.0786
+NH2,log10_selectivity,9335,0.908,0.0727,-0.0011,0.9373,0.0616
+NH2,working_capacity,9335,0.8661,0.0887,-0.0191,0.9055,0.0698
+OH,log10_selectivity,10934,0.8994,0.0843,0.0223,0.92,0.07
+OH,working_capacity,10934,0.8634,0.0867,0.004,0.8943,0.0763
+OCH3,log10_selectivity,5023,0.8572,0.0862,-0.0302,0.8917,0.0762
+OCH3,working_capacity,5023,0.8337,0.1098,-0.0448,0.8588,0.0986
+CH3,log10_selectivity,25677,0.8486,0.0865,-0.0288,0.9053,0.07
+CH3,working_capacity,25677,0.7917,0.1616,-0.085,0.8942,0.1206
