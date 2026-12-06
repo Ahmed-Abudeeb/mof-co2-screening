@@ -1,5 +1,9 @@
 # ML screening of metal–organic frameworks for post-combustion CO₂ capture
 
+[![tests](https://github.com/Ahmed-Abudeeb/mof-co2-screening/actions/workflows/tests.yml/badge.svg)](https://github.com/Ahmed-Abudeeb/mof-co2-screening/actions/workflows/tests.yml)
+![Python](https://img.shields.io/badge/python-3.10%2B-blue)
+![License: MIT](https://img.shields.io/badge/license-MIT-green)
+
 Machine-learning surrogate models that predict **CO₂/N₂ selectivity** and **CO₂ working capacity** for
 **115,536 hypothetical MOFs** from cheap pore and chemistry descriptors. The models are explained with
 **SHAP** and used to rank the whole database by an **adsorbent performance score** (working capacity × selectivity).
@@ -194,6 +198,8 @@ The full ranked list is in `results/top_candidates.csv` and in the app.
 streamlit run app/streamlit_app.py
 ```
 
+![Streamlit app](results/figures/app_screenshot.png)
+
 - **Explore & rank:** filter by metal node, topology, functional groups, LCD, density, minimum ΔN and CO₂ accessibility; see the predicted trade-off map, predicted vs. GCMC APS, and a downloadable ranked table.
 - **MOF details:** descriptors, MOFid building blocks, predicted vs. simulated values, and a link to MOFX-DB.
 - **What-if predictor:** change the pore geometry and functional-group counts of a median hMOF and see the XGBoost predictions update.
@@ -210,9 +216,11 @@ pip install -r requirements.txt
 pytest -q tests
 ```
 
-`python src/download_data.py --max-pages 50` gives a quick ~10k-MOF subset for testing. The downloader resumes
+`./run_pipeline.sh --max-pages 5` runs the whole pipeline on ~1,000 MOFs in about 2 minutes, which is useful as a smoke test (the numbers will of course differ from the full run). The downloader resumes
 interrupted runs and keeps only the parsed table (22 MB), not the 4.4 GB of raw API pages.
 If MOFX-DB is slow, use `--workers 2`: requests stalled with 6 parallel workers during development.
+
+The XGBoost models in `results/models/` load directly (`src/model_io.py`, also used by the app). `mlp.pt` and `gnn.pt` are state dicts only: their input scalers are refitted deterministically on the seed-42 training split by `src/train_models.py`.
 
 ```
 ├── app/                  Streamlit app + compact prediction file
