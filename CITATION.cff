@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite it as below, and cite the hMOF and MOFX-DB data sources listed in the README."
+title: "ML screening of metal-organic frameworks for post-combustion CO2 capture"
+authors:
+  - family-names: Abudeeb
+    given-names: Ahmed
+repository-code: "https://github.com/Ahmed-Abudeeb/mof-co2-screening"
+license: MIT
+date-released: 2026-12-05
+keywords:
+  - metal-organic frameworks
+  - CO2 capture
+  - machine learning
+  - SHAP
+  - graph neural networks

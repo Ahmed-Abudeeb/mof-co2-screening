@@ -91,22 +91,26 @@ def main() -> None:
     fg = pd.DataFrame(fg_rows)
     fg.to_csv(RES / "shap_functional_groups.csv", index=False)
 
-    # Functional-group effect on selectivity (literature comparison figure)
-    d = fg[fg.target == "log10_selectivity"].sort_values("mean_shap_present")
-    fig, ax = plt.subplots(figsize=(6.5, 4.2))
-    colors = [RED if v > 0 else BLUE for v in d["mean_shap_present"]]
-    ax.barh(d["group"], d["mean_shap_present"], color=colors, height=0.6)
-    ax.axvline(0, color="#666666", lw=0.8)
-    for y, (v, n) in enumerate(zip(d["mean_shap_present"], d["n_present"])):
-        ax.text(v + (0.004 if v >= 0 else -0.004), y, f"{v:+.3f}", va="center",
-                ha="left" if v >= 0 else "right", fontsize=8, color="#333333")
-    ax.set_xlabel("mean SHAP on log$_{10}$ S when the group is present")
-    ax.set_title("Linker functional groups: effect on CO$_2$/N$_2$ selectivity", loc="left", fontsize=11)
-    lo, hi = d["mean_shap_present"].min(), d["mean_shap_present"].max()
-    ax.set_xlim(min(lo * 1.7, -0.02), max(hi * 1.3, 0.02))
-    fig.tight_layout()
-    fig.savefig(FIG / "functional_group_effects.png", dpi=200)
-    plt.close(fig)
+    # Functional-group effect on selectivity (literature comparison figure).
+    # Small subsets (e.g. --max-pages 5) may have no group with >= 30 MOFs.
+    if fg.empty:
+        print("too few functionalized MOFs in the SHAP sample; skipping functional-group figure")
+    else:
+        d = fg[fg.target == "log10_selectivity"].sort_values("mean_shap_present")
+        fig, ax = plt.subplots(figsize=(6.5, 4.2))
+        colors = [RED if v > 0 else BLUE for v in d["mean_shap_present"]]
+        ax.barh(d["group"], d["mean_shap_present"], color=colors, height=0.6)
+        ax.axvline(0, color="#666666", lw=0.8)
+        for y, (v, n) in enumerate(zip(d["mean_shap_present"], d["n_present"])):
+            ax.text(v + (0.004 if v >= 0 else -0.004), y, f"{v:+.3f}", va="center",
+                    ha="left" if v >= 0 else "right", fontsize=8, color="#333333")
+        ax.set_xlabel("mean SHAP on log$_{10}$ S when the group is present")
+        ax.set_title("Linker functional groups: effect on CO$_2$/N$_2$ selectivity", loc="left", fontsize=11)
+        lo, hi = d["mean_shap_present"].min(), d["mean_shap_present"].max()
+        ax.set_xlim(min(lo * 1.7, -0.02), max(hi * 1.3, 0.02))
+        fig.tight_layout()
+        fig.savefig(FIG / "functional_group_effects.png", dpi=200)
+        plt.close(fig)
 
     print(imp.sort_values("log10_selectivity", ascending=False).head(12).round(4).to_string())
     print(fg.round(4).to_string())

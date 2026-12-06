@@ -32,6 +32,9 @@ def main() -> None:
     rows = []
     for g in GROUPS:
         has = (df[g] > 0).to_numpy()
+        if has.sum() < 20:  # small subsets: too few MOFs carry this group to evaluate
+            print(f"skipping {g}: only {has.sum()} MOFs")
+            continue
         train_idx = np.flatnonzero(~has)
         rng.shuffle(train_idx)
         va, tr = train_idx[: len(train_idx) // 10], train_idx[len(train_idx) // 10:]
