@@ -52,7 +52,7 @@ def load_models():
 
 
 df, source = load()
-st.title("ML screening of MOFs for post-combustion CO₂ capture")
+st.title("ML Screening of MOFs for Post Combustion CO₂ Capture")
 st.caption(
     "Predictions for hypothetical MOFs (hMOF, Wilmer et al. 2012), using GCMC data from MOFXDB. "
     "Selectivity = ideal CO₂/N₂ selectivity at 0.1/0.9 bar, 298 K. Working capacity = q(0.1 bar) − q(0.01 bar) CO₂. "
