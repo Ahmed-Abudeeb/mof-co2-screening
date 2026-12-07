@@ -6,7 +6,7 @@ import nbformat as nbf
 nb = nbf.v4.new_notebook()
 md, code = nbf.v4.new_markdown_cell, nbf.v4.new_code_cell
 nb.cells = [
-    md("# ML screening of MOFs for CO₂/N₂ separation — results walkthrough\n\n"
+    md("# ML Screening of MOFs for CO₂/N₂ Separation: Results Walkthrough\n\n"
        "This notebook reads the outputs of `run_pipeline.sh` and walks through the data, models, SHAP analysis "
        "and ranking. Run the pipeline first (it downloads the data from MOFXDB)."),
     code("import json, sys\nimport numpy as np, pandas as pd, matplotlib.pyplot as plt\n"

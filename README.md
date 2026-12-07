@@ -1,4 +1,4 @@
-# ML screening of metal–organic frameworks for post-combustion CO₂ capture
+# ML Screening of Metal Organic Frameworks for Post Combustion CO₂ Capture
 
 [![tests](https://github.com/Ahmed-Abudeeb/mof-co2-screening/actions/workflows/tests.yml/badge.svg)](https://github.com/Ahmed-Abudeeb/mof-co2-screening/actions/workflows/tests.yml)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
@@ -12,9 +12,17 @@ Machine-learning surrogate models that predict **CO₂/N₂ selectivity** and **
 |---|---|
 | **Data** | hMOF database (Wilmer *et al.*, *Nat. Chem.* 2012) with GCMC isotherms at 298 K (Wilmer *et al.*, *Energy Environ. Sci.* 2012), downloaded from [MOFX-DB](https://mof.tech.northwestern.edu) |
 | **Models** | XGBoost · multitask MLP · building-block graph neural network (pure PyTorch) |
-| **Best test R²** | 0.908 for log₁₀ selectivity, 0.902 for working capacity (11,555 held-out MOFs) |
+| **Best test R²** | 0.908 for log₁₀ selectivity (XGBoost), 0.902 for working capacity (MLP), on 11,555 held-out MOFs |
 | **Screening** | among CO₂-accessible MOFs, the model's top 5 % contains **96 %** of the true top-1 % performers |
 | **App** | Streamlit explorer for filtering, ranking and what-if predictions (`streamlit run app/streamlit_app.py`) |
+| **Author** | Ahmed Abudeeb, M.S. Chemical Engineering ([GitHub](https://github.com/Ahmed-Abudeeb)); author of a 2025 review on functionalized MOFs for CO₂ capture ([doi:10.1016/j.surfin.2025.107381](https://doi.org/10.1016/j.surfin.2025.107381)) |
+
+### Key findings
+
+- **Accurate, cheap surrogates.** Pore geometry plus linker chemistry predicts selectivity and working capacity with R² ≈ 0.90. XGBoost, a neural network and a graph neural network all reach the same ceiling (section 3).
+- **What makes a good CO₂ sorbent here.** Narrow pores (largest cavity 4–6 Å) and fluorinated linkers. Bromination lowers capacity per kilogram, and amine groups barely help, because the simulations contain no chemisorption (sections 4–5).
+- **A trap in the data.** 95 of the raw top 100 MOFs have pore windows narrower than a CO₂ molecule (3.3 Å). After removing them, the model's top 5 % still captures 96 % of the true best 1 % (section 6).
+- **Where the model breaks.** Asked about a functional group it has never seen, it underestimates –F and fails for –Br. Real functionalization studies need a few simulations of the new chemistry first (section 5).
 
 ![Model comparison](results/figures/model_comparison.png)
 
@@ -31,6 +39,8 @@ isotherms at 298 K, which MOFX-DB stores for hMOFs: CO₂ at 0.01, 0.05, 0.1, 0.
 | Selectivity *S* | $\dfrac{q_{CO_2}(0.1\,\text{bar}) / q_{N_2}(0.9\,\text{bar})}{0.1/0.9}$ | Ideal selectivity for a 10:90 CO₂:N₂ feed at 1 bar. Modelled as log₁₀ *S* because *S* spans 0.3 to 10⁴. |
 | Working capacity ΔN | $q_{CO_2}(0.1\,\text{bar}) - q_{CO_2}(0.01\,\text{bar})$ (mol/kg) | Vacuum-swing adsorption (VSA): adsorb from flue gas, regenerate at 0.01 bar CO₂. |
 | APS | ΔN × *S* | Adsorbent performance score (Chung *et al.*, *Sci. Adv.* 2016). It rewards materials that are both selective and productive. |
+
+**Abbreviations.** GCMC: grand canonical Monte Carlo (the molecular simulation that produced the uptakes). LCD / PLD: largest cavity diameter and pore limiting diameter, the widest pore and the narrowest window a molecule must pass. VSA: vacuum swing adsorption. APS: adsorbent performance score. SHAP: SHapley Additive exPlanations. MOFid: a text identifier listing a MOF's building blocks.
 
 **Choices and their limits.**
 
@@ -125,7 +135,7 @@ The SHAP contribution of each linker group, summed over the group-count and atom
 | –NH₂, –OH | ≈ 0 | +0.01 | Little effect **within physisorption**. Real amine-functionalized MOFs owe their high low-pressure CO₂ uptake largely to **chemisorption** (carbamate and carbamic-acid formation, e.g. mmen-Mg₂(dobpdc), McDonald *et al.*, *Nature* 2015). Classical GCMC cannot capture this, so any model trained on such data will undervalue amines. |
 | –OCH₃, –CH₃ | +0.02 / +0.005 | +0.03 | Small gains from pore partitioning. |
 
-> This connects to the review on functionalized MOFs for CO₂ capture
+> This connects to my review on functionalized MOFs for CO₂ capture
 > ([*Surfaces and Interfaces*, 2025](https://doi.org/10.1016/j.surfin.2025.107381)). Data-driven screening on physisorption-only
 > GCMC reproduces the literature trend for **halogenation and pore-size tuning**. It is blind to the chemisorptive
 > mechanisms that make amine grafting effective in experiments. Closing that gap needs training data with
@@ -174,18 +184,20 @@ Both lists are saved: `results/top_candidates.csv` (filtered) and `results/top_c
 
 ### Top 10 candidates (predicted APS, CO₂-accessible)
 
-| Pred. rank | GCMC rank | MOF | Node / topology | Groups | LCD / PLD (Å) | *S* pred / GCMC | ΔN pred / GCMC (mol/kg) | APS pred / GCMC |
+| Pred. rank | GCMC rank† | MOF | Node / topology | Groups | LCD / PLD (Å) | *S* pred / GCMC | ΔN pred / GCMC (mol/kg) | APS pred / GCMC |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 16 | hMOF-5000014 | Zn₄O / pcu | –F | 4.75 / 3.75 | 186 / 180 | 2.64 / 2.18 | 490 / 393 |
-| 2 | 56 | hMOF-5010648 | Zn₄O / pcu | –F | 4.25 / 3.75 | 189 / 165 | 2.38 / 1.85 | 449 / 305 |
-| 3 | 299 | hMOF-5011050 | Zn₄O / pcu | –F | 10.25 / 9.25 | 220 / 147 | 2.00 / 1.25 | 439 / 183 |
-| 4 | 72 | hMOF-5019395 | Zn₄O / pcu | –F | 5.25 / 3.75 | 129 / 109 | 2.85 / 2.59 | 368 / 281 |
-| 5 | 28 | hMOF-5010210 | Zn₄O / pcu | –F | 10.25 / 9.25 | 219 / 224 | 1.68 / 1.55 | 368 / 347 |
-| 6 | 1,923 | hMOF-5010131 | Zn₄O / pcu | –F | 9.25 / 8.25 | 196 / 128 | 1.85 / 0.69 | 362 / 88 |
-| 7 | 14 | hMOF-5011048 | Zn₄O / pcu | –F | 10.25 / 9.25 | 222 / 241 | 1.62 / 1.64 | 359 / 395 |
-| 8 | 19 | hMOF-5001661 | Zn₄O / pcu | –F | 5.25 / 3.75 | 162 / 173 | 2.19 / 2.16 | 355 / 373 |
-| 9 | **1** | hMOF-6172 | Zn₄O / pcu | –F | 4.75 / 3.75 | 167 / 245 | 1.98 / 3.50 | 331 / 856 |
-| 10 | 113 | hMOF-5019402 | Zn₄O / pcu | –F | 5.25 / 3.75 | 126 / 103 | 2.57 / 2.36 | 325 / 242 |
+| 1 | 16 | [hMOF-5000014](https://mof.tech.northwestern.edu/mofs/60459) | Zn₄O / pcu | –F | 4.75 / 3.75 | 186 / 180 | 2.64 / 2.18 | 490 / 393 |
+| 2 | 56 | [hMOF-5010648](https://mof.tech.northwestern.edu/mofs/70534) | Zn₄O / pcu | –F | 4.25 / 3.75 | 189 / 165 | 2.38 / 1.85 | 449 / 305 |
+| 3 | 299 | [hMOF-5011050](https://mof.tech.northwestern.edu/mofs/70936) | Zn₄O / pcu | –F | 10.25 / 9.25 | 220 / 147 | 2.00 / 1.25 | 439 / 183 |
+| 4 | 72 | [hMOF-5019395](https://mof.tech.northwestern.edu/mofs/79252) | Zn₄O / pcu | –F | 5.25 / 3.75 | 129 / 109 | 2.85 / 2.59 | 368 / 281 |
+| 5 | 28 | [hMOF-5010210](https://mof.tech.northwestern.edu/mofs/70097) | Zn₄O / pcu | –F | 10.25 / 9.25 | 219 / 224 | 1.68 / 1.55 | 368 / 347 |
+| 6 | 1,923 | [hMOF-5010131](https://mof.tech.northwestern.edu/mofs/70018) | Zn₄O / pcu | –F | 9.25 / 8.25 | 196 / 128 | 1.85 / 0.69 | 362 / 88 |
+| 7 | 14 | [hMOF-5011048](https://mof.tech.northwestern.edu/mofs/70932) | Zn₄O / pcu | –F | 10.25 / 9.25 | 222 / 241 | 1.62 / 1.64 | 359 / 395 |
+| 8 | 19 | [hMOF-5001661](https://mof.tech.northwestern.edu/mofs/62013) | Zn₄O / pcu | –F | 5.25 / 3.75 | 162 / 173 | 2.19 / 2.16 | 355 / 373 |
+| 9 | **1** | [hMOF-6172](https://mof.tech.northwestern.edu/mofs/21484) | Zn₄O / pcu | –F | 4.75 / 3.75 | 167 / 245 | 1.98 / 3.50 | 331 / 856 |
+| 10 | 113 | [hMOF-5019402](https://mof.tech.northwestern.edu/mofs/79260) | Zn₄O / pcu | –F | 5.25 / 3.75 | 126 / 103 | 2.57 / 2.36 | 325 / 242 |
+
+† Rank among the 99,258 CO₂-accessible MOFs by simulated APS. Names link to each structure's MOFX-DB page.
 
 **What the shortlist looks like.** 99 of the top 100 are **fluorinated Zn₄O-pcu** frameworks, mostly with
 LCD 4–6 Å and PLD 3.75–4.25 Å: pores just wide enough for CO₂ and lined with C–F dipoles. The MOF ranked first by GCMC
@@ -260,6 +272,6 @@ The XGBoost models in `results/models/` load directly (`src/model_io.py`, also u
 9. Y. Kang *et al.*, A multi-modal pre-training transformer for universal transfer learning in metal–organic frameworks, *Nat. Mach. Intell.* 2023.
 10. T. M. McDonald *et al.*, Cooperative insertion of CO₂ in diamine-appended metal–organic frameworks, *Nature* 2015, 519, 303.
 11. P. M. Bhatt *et al.*, A fine-tuned fluorinated MOF addresses the needs for trace CO₂ removal and air capture using physisorption, *J. Am. Chem. Soc.* 2016, 138, 9301.
-12. Review on functionalized MOFs for CO₂ capture, *Surfaces and Interfaces*, 2025, [doi:10.1016/j.surfin.2025.107381](https://doi.org/10.1016/j.surfin.2025.107381).
+12. Review on functionalized MOFs for CO₂ capture (by the author of this repository), *Surfaces and Interfaces*, 2025, [doi:10.1016/j.surfin.2025.107381](https://doi.org/10.1016/j.surfin.2025.107381).
 
 Data © the MOFX-DB and hMOF authors; please cite refs. 1–3 if you use the data. Code: MIT licence (see `LICENSE`).
